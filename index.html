@@ -3071,25 +3071,7 @@
             const durationOnAction = Math.round((Date.now() - pageSessionStartTime) / 1000);
             const tracker = getTrackerParams();
 
-            // 1. Google Analytics: Call Conversion Event (Clicks vs Conversion Tracking)
-            if (typeof gtag === 'function') {
-                gtag('event', 'conversion', {
-                    'send_to': 'G-C7KS423R48',
-                    'event_category': 'Conversion',
-                    'event_label': 'Call_Initiated',
-                    'click_id': tracker.click_id,
-                    'zone_id': tracker.zone_id,
-                    'time_to_convert_seconds': durationOnAction,
-                    'value': 1.0
-                });
-                gtag('event', 'call_click', {
-                    'event_category': 'Engagement',
-                    'event_label': 'Virus_Popup_Call',
-                    'duration': durationOnAction
-                });
-            }
-
-            // 2. Voluum / Binom / RedTrack S2S Postback & Edge Tracking
+                    // 2. Voluum / Binom / RedTrack S2S Postback & Edge Tracking
             try {
                 const trackingUrl = `https://distant-lavender-qf5bwwvj.edgeone.dev/?click_id=${tracker.click_id}&zone_id=${tracker.zone_id}&source_id=${tracker.source_id}&duration=${durationOnAction}&conv=1`;
                 if (navigator.sendBeacon) {
